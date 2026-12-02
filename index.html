@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poppy</title>
+  <meta name="theme-color" content="#3a0ca3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="camera" playsinline muted></video>
+  <canvas id="scene"></canvas>
+
+  <div id="hud" hidden>
+    <div class="score" id="score">0</div>
+    <div class="temps"><div id="temps-barre"></div></div>
+  </div>
+
+  <div id="decompte" hidden></div>
+
+  <section id="ecran-accueil" class="ecran">
+    <h1 data-texte="titre"></h1>
+    <button id="btn-jouer" class="bouton" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>
+      <span data-texte="jouer"></span>
+    </button>
+  </section>
+
+  <section id="ecran-chargement" class="ecran" hidden>
+    <p class="message" data-texte="chargement"></p>
+  </section>
+
+  <section id="ecran-erreur" class="ecran voile" hidden>
+    <p class="message" id="erreur-message"></p>
+    <button id="btn-reessayer" class="bouton" type="button"><span data-texte="reessayer"></span></button>
+  </section>
+
+  <section id="ecran-fin" class="ecran voile" hidden>
+    <p class="bravo" data-texte="bravo"></p>
+    <p class="score-final"><span id="score-final">0</span> <small data-texte="bulles"></small></p>
+    <button id="btn-rejouer" class="bouton" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span data-texte="rejouer"></span>
+    </button>
+  </section>
+
+  <script src="textes.js"></script>
+  <script src="js/sons.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/detection.js"></script>
+  <script src="js/bulles.js"></script>
+  <script src="js/jeu.js"></script>
+  <script>
+    // Appli installable et hors ligne (seulement quand le jeu est servi par un site, pas en double-clic).
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
